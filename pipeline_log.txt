@@ -1,0 +1,8 @@
+2026-03-18 17:57:12,986 — INFO — \u2550\u2550\u2550 Pipeline run started \u2550\u2550\u2550
+2026-03-18 17:57:13,388 — INFO — Loaded 9,994 rows from 'superstore.xls'
+2026-03-18 17:57:13,390 — INFO — Validation passed — no issues found
+2026-03-18 17:57:13,416 — INFO — Transform complete — 48 summary rows produced
+2026-03-18 17:57:13,426 — INFO — YoY comps calculated between 2016 and 2017
+2026-03-18 17:57:13,436 — INFO — Monthly trend table built
+2026-03-18 17:57:13,649 — INFO — Report exported to 'output/sales_report_20260318_1757.xlsx'
+2026-03-18 17:57:13,649 — INFO — \u2550\u2550\u2550 Pipeline complete in 0.66s \u2550\u2550\u2550
