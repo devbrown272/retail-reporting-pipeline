@@ -4,11 +4,11 @@ import os
 import logging
 from datetime import datetime
 
-# ── Setup ──────────────────────────────────────────────────────────────────────
+# Setup
 # Create output folder if it doesn't exist
 os.makedirs('output', exist_ok=True)
 
-# Logging writes every run to pipeline_log.txt so errors are always traceable
+# Logging errors
 logging.basicConfig(
     filename='pipeline_log.txt',
     level=logging.INFO,
@@ -16,7 +16,7 @@ logging.basicConfig(
 )
 
 
-# ── Step 1: Load ───────────────────────────────────────────────────────────────
+# Load
 def load_data(filepath):
     """Read the source Excel and parse date columns."""
     df = pd.read_excel(filepath, parse_dates=['Order Date'])
@@ -25,7 +25,7 @@ def load_data(filepath):
     return df
 
 
-# ── Step 2: Validate ───────────────────────────────────────────────────────────
+# Step 2: Validate
 def validate(df):
     """
     Run data quality checks before any transformation.
@@ -65,11 +65,11 @@ def validate(df):
     return issues
 
 
-# ── Step 3: Transform ──────────────────────────────────────────────────────────
+# Transform
 def transform(df):
     """
     Add time columns and build a summary aggregation by
-    Year / Region / Category — the standard retail reporting grain.
+    Year / Region / Category — standard retail reporting.
     """
     df = df.copy()
     df['Year']  = df['Order Date'].dt.year
@@ -93,12 +93,11 @@ def transform(df):
     return summary
 
 
-# ── Step 4: YoY Comps ──────────────────────────────────────────────────────────
+# YoY Comps
 def yoy_comps(summary):
     """
     Pivot the summary to show each year as a column, then calculate
     year-over-year sales change as both a dollar variance and a percentage.
-    This is the comp sales metric field leaders look at every week.
     """
     pivot = summary.pivot_table(
         index=['Region', 'Category'],
@@ -124,11 +123,10 @@ def yoy_comps(summary):
     return pivot
 
 
-# ── Step 5: Monthly Trend ──────────────────────────────────────────────────────
+# Monthly Trend
 def monthly_trend(df):
     """
-    Build a monthly sales trend table — useful for spotting seasonality
-    and communicating performance patterns to field leadership.
+    Build a monthly sales trend table
     """
     df = df.copy()
     df['Year']  = df['Order Date'].dt.year
@@ -146,11 +144,10 @@ def monthly_trend(df):
     return trend
 
 
-# ── Step 6: Export ─────────────────────────────────────────────────────────────
+# Export
 def export(summary, comps, trend, output_path):
     """
     Write all three tables to separate sheets in a single Excel workbook.
-    Each sheet is ready to connect to Tableau or share directly.
     """
     with pd.ExcelWriter(output_path, engine='openpyxl') as writer:
         summary.to_excel(writer, sheet_name='Summary',       index=False)
@@ -161,7 +158,7 @@ def export(summary, comps, trend, output_path):
     print(f"  [export]   Report saved → {output_path}")
 
 
-# ── Main Runner ────────────────────────────────────────────────────────────────
+# Main Runner
 def run(filepath='superstore.xls'):
     print("\n── Retail Reporting Pipeline ──────────────────────")
     logging.info("═══ Pipeline run started ═══")
