@@ -1,3 +1,1 @@
-About this project
-This pipeline was built to demonstrate applied Python automation skills for financial reporting and business analytics roles. The data source is the publicly available Tableau Sample Superstore dataset. The reporting structure — YoY comps by region and category, monthly trend by region — mirrors the KPI framework used in retail store portfolio management.
-The same validation-first, logged, modular pattern I used here is what I would apply to automate the manual refresh workflows in a BA reporting environment.
+This pipeline was built to demonstrate applied Python automation skills for financial reporting and business analytics roles. The data source is the publicly available Tableau Sample Superstore dataset. The reporting structure — YoY comps by region and category, monthly trend by region — mirrors popular retail KPIs.
